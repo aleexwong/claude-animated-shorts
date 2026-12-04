@@ -8,7 +8,8 @@ import { bundle } from "@remotion/bundler";
 import { renderStill, selectComposition } from "@remotion/renderer";
 import path from "node:path";
 const [prefix, frames, scale = "0.5"] = process.argv.slice(2);
-const browserExecutable = "C:/Program Files/Google/Chrome/Application/chrome.exe";
+// CHROME_PATH: your own Chrome (e.g. C:/Program Files/Google/Chrome/Application/chrome.exe); unset = Remotion downloads its own
+const browserExecutable = process.env.CHROME_PATH || null;
 const chromiumOptions = { gl: "angle" };
 const serveUrl = await bundle({ entryPoint: path.resolve(process.env.BRIDGE_ENTRY || "src/index.ts"), publicDir: path.resolve("public") });
 const composition = await selectComposition({ serveUrl, id: "BridgeShort", browserExecutable, chromiumOptions });
